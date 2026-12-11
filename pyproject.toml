@@ -16,3 +16,27 @@ dependencies = [
   "python-dotenv",
   "opentelemetry-instrumentation-anthropic",
 ]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "ruff>=0.17.7",
+]
+
+[tool.ruff]
+line-length = 130
+target-version = "py313"
+extend-exclude = ["data", "chroma_db"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff.lint.per-file-ignores]
+# Known findings to fix in M1/M2 rather than silently rewrite now:
+"app/tools.py" = ["B905"]            # zip() without strict=
+"evals/run_experiment.py" = ["B023"]  # closure over loop variables model/label
+"evals/seed_dataset.py" = ["E501"]    # long golden Q&A strings
