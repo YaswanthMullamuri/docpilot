@@ -1,0 +1,18 @@
+[project]
+name = "docpilot"
+version = "0.1.0"
+description = "Agentic RAG assistant over the Langfuse docs and issues, instrumented with Langfuse"
+requires-python = ">=3.10"
+dependencies = [
+  "fastapi",
+  "uvicorn[standard]",
+  "langfuse",
+  "openai",
+  "anthropic",
+  "chromadb",
+  "httpx",
+  "streamlit",
+  "pydantic-settings",
+  "python-dotenv",
+  "opentelemetry-instrumentation-anthropic",
+]
