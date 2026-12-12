@@ -1,7 +1,7 @@
 """Agent tools. Each is its own observation so the trace tree shows retrieval/tool latency."""
 import chromadb
 import httpx
-from langfuse import observe
+from langfuse import get_client, observe
 
 from app.config import settings
 from app.llm import openai_client
@@ -15,6 +15,9 @@ def _collection():
 
 @observe(as_type="embedding", name="embed-query")
 def embed(text: str) -> list[float]:
+    # Record the model on this observation. Usage/cost is left to the langfuse.openai wrapper's own child
+    # observation, so cost is not counted twice.
+    get_client().update_current_generation(model=EMBED_MODEL)
     return openai_client().embeddings.create(model=EMBED_MODEL, input=text).data[0].embedding
 
 
